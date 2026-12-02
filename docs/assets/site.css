@@ -82,8 +82,6 @@ h2 { font-size: clamp(2.25rem, 3.6vw, 3.23rem); line-height: 1.08; letter-spacin
 .section-link { display: inline-flex; align-items: center; gap: .4rem; color: var(--green); font-size: .9rem; font-weight: 600; }
 .section-link:hover span, .resource:hover span, .intern-email:hover span, .site-footer a:hover { text-decoration: underline; text-underline-offset: .21em; }
 /* Three releases share one compact, chronological row. */
-.series-heading { display: flex; align-items: center; gap: .65rem; }
-.series-heading img { width: 2.05rem; height: auto; mix-blend-mode: multiply; }
 .series-archive { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); }
 .series-item { display: flex; flex-direction: column; padding: 1.1rem 1.25rem 1rem; position: relative; }
 .series-item:first-child { padding-left: 0; }
