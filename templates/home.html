@@ -1,16 +1,14 @@
 <!doctype html>
-<html lang="$language">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafbf8">
-  <title>$page_title</title>
-  <meta name="description" content="$description">
+  <title>Qingyu Liu | AI Agent Safety</title>
+  <meta name="description" content="Qingyu Liu is a researcher at Shanghai AI Laboratory working on AI agent safety, diagnostic guardrails, and safe recursive self-improvement.">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="$page_title">
-  <meta property="og:description" content="$description">
-  <link rel="alternate" hreflang="en" href="index.html">
-  <link rel="alternate" hreflang="zh-CN" href="zh.html">
+  <meta property="og:title" content="Qingyu Liu | AI Agent Safety">
+  <meta property="og:description" content="Research on the safety and security of AI agents at Shanghai AI Laboratory.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" as="font" href="assets/fonts/instrument-serif.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
@@ -18,108 +16,79 @@
 </head>
 <body id="top">
   $svg_symbols
-  <a class="skip-link" href="#main">$skip</a>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="identity" href="#top" aria-label="Qingyu Liu · 刘青羽">
-        <span class="monogram" aria-hidden="true">Q<span>L</span></span>
-        <span>Qingyu Liu</span>
+      <a class="identity" href="#top" aria-label="Qingyu Liu, home">
+        <span class="monogram" aria-hidden="true">Q<span>L</span></span><span>Qingyu Liu</span>
       </a>
-      <nav class="navigation" id="navigation" aria-label="$nav_label">
-        <a href="#about" aria-current="location">$nav_about</a>
-        <a href="#research">$nav_research</a>
-        <a href="#publications">$nav_papers</a>
-        <a href="#background">$nav_background</a>
-        <a href="#internships">$nav_interns</a>
+      <nav class="navigation" id="navigation" aria-label="Main navigation">
+        <a href="#about" aria-current="location">About</a><a href="#research">Research</a>
+        <a href="#publications">Publications</a><a href="#background">Background</a><a href="#internships">Internships</a>
       </nav>
-      <div class="header-tools">
-        <a class="language" href="$other_file" hreflang="$other_lang" lang="$other_lang" data-language-link>$icon_globe<span>$other_label</span></a>
-        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation">$icon_menu<span>$menu</span></button>
-      </div>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation">$icon_menu<span>Menu</span></button>
     </div>
   </header>
 
   <main class="container" id="main">
     <section id="about" aria-labelledby="profile-name" class="hero">
       <div class="intro">
-        <p class="eyebrow"><span class="short-rule" aria-hidden="true"></span>$role <span class="middle-dot" aria-hidden="true">·</span> <a href="$lab">$lab_name</a></p>
-        <h1 id="profile-name">$main_name <span lang="$second_lang" class="second-name">$second_name</span></h1>
-        <p class="bio">$bio</p>
-        <p class="bio-history">$phd_line</p>
+        <h1 id="profile-name">Qingyu Liu</h1>
+        <p class="bio">I am a researcher at <a href="https://www.shlab.org.cn/en">Shanghai AI Laboratory</a> in the team led by <a href="https://shenqildr.github.io/">Dongrui Liu</a> and <a href="https://cs.rice.edu/~xh37/">Xia Hu</a>. I received my Ph.D. in Cyberspace Security from <a href="https://www.zju.edu.cn/english/">Zhejiang University</a> in June 2026 under the supervision of <a href="https://person.zju.edu.cn/en/0020067">Zhongjie Ba</a> and <a href="https://person.zju.edu.cn/en/kuiren/">Kui Ren</a>. I hold a B.Eng. in Software Engineering and a second degree in Accounting from Beijing Jiaotong University.</p>
+        <div class="interests">
+          <p>My research focuses on the safety and security of AI agents.</p>
+          <ul>
+            <li>Runtime guardrails for long-horizon agents, including the <a href="#research">AgentDoG series</a></li>
+            <li>AI red teaming and blue-team defenses</li>
+            <li>Agent deception and privacy leakage from tool calls</li>
+            <li>Safe recursive self-improvement (RSI)</li>
+          </ul>
+        </div>
         <div class="profile-links">
           <a class="profile-link primary" href="$scholar">$icon_scholar<span>Google Scholar</span></a>
           <a class="profile-link" href="$github">$icon_github<span>GitHub</span></a>
-          <a class="profile-link" href="mailto:$email">$icon_mail<span>$email_label</span></a>
+          <a class="profile-link" href="mailto:$email">$icon_mail<span>Email</span></a>
         </div>
-        <a class="availability" href="#internships"><span class="open-dot" aria-hidden="true"></span><span>$recruit_short</span><span class="sr-only">. $recruit_link</span></a>
+        <a class="availability" href="#internships"><span class="open-dot" aria-hidden="true"></span><span>Open to research interns</span></a>
       </div>
       <div class="portrait-wrap">
         <div class="portrait-back" aria-hidden="true"></div>
-        <figure class="portrait"><img src="assets/qingyu-liu.webp" width="850" height="1275" alt="$portrait_alt" fetchpriority="high"></figure>
+        <figure class="portrait"><img src="assets/qingyu-liu.webp" width="850" height="1275" alt="Portrait of Qingyu Liu" fetchpriority="high"></figure>
       </div>
     </section>
 
     <section id="research" class="section research" aria-labelledby="research-title">
       <div class="section-heading">
-        <h2 id="research-title">$research_title</h2>
-        <a class="section-link" href="$repository">$icon_github<span>$series_repo</span></a>
+        <div class="series-heading"><img src="assets/agentdog.webp" alt="" width="38" height="41"><h2 id="research-title">The AgentDoG series</h2></div>
+        <a class="section-link" href="$repository">$icon_github<span>Series repository</span></a>
       </div>
-      <article class="featured" id="agentdog2">
-        <div class="research-art">
-          <div class="orbit orbit-a" aria-hidden="true"></div>
-          <div class="orbit orbit-b" aria-hidden="true"></div>
-          <div class="orbit orbit-c" aria-hidden="true"></div>
-          <span class="register r1" aria-hidden="true"></span><span class="register r2" aria-hidden="true"></span>
-          <span class="register r3" aria-hidden="true"></span><span class="register r4" aria-hidden="true"></span>
-          <div class="project-seal"><img src="assets/agentdog.webp" width="236" height="256" alt="$art_alt"></div>
-        </div>
-        <div class="feature-copy">
-          <p class="feature-meta"><span class="latest">$latest</span><span class="meta-divider" aria-hidden="true"></span><time datetime="2026-11-30">$release</time></p>
-          <h3><a href="$project" lang="en">AgentDoG2</a></h3>
-          <p class="feature-subtitle">$feature_subtitle</p>
-          <p class="feature-description">$feature_text</p>
-          <div class="resource-links">
-            <a class="resource project-link" href="$project">$icon_globe<span>$project_label</span></a>
-            <a class="resource" href="$report">$icon_paper<span>$report_label</span></a>
-            <a class="resource" href="$models">$icon_model<span>$model_label</span></a>
-          </div>
-        </div>
-      </article>
       <div class="series-archive">$series_list</div>
     </section>
 
     <section id="publications" class="section" aria-labelledby="papers-title">
       <div class="section-heading">
-        <h2 id="papers-title">$papers_title</h2>
-        <a class="section-link" href="$scholar">$icon_scholar<span>$all_papers</span></a>
+        <h2 id="papers-title">Publications</h2>
+        <a class="section-link" href="$scholar">$icon_scholar<span>Google Scholar</span></a>
       </div>
-      <div class="paper-filters" role="group" aria-label="$filter_label">$filters</div>
-      <ol class="paper-list">$paper_list</ol>
-      <p class="contribution-note">$equal_note</p>
+      <div class="paper-filters" role="group" aria-label="Filter publications by research area">$filters</div>
+      <ol class="paper-list">$paper_list</ol><p class="contribution-note">* Equal contribution.</p>
     </section>
 
     <section id="background" class="section" aria-labelledby="background-title">
-      <div class="section-heading"><h2 id="background-title">$background_title</h2></div>
+      <div class="section-heading"><h2 id="background-title">Background</h2></div>
       <div class="history-grid">$history</div>
     </section>
 
     <section id="internships" class="internships" aria-labelledby="intern-title">
       <div class="intern-body">
-        <h2 id="intern-title">$intern_title</h2>
-        <p>$intern_text</p>
-        <p>$intern_invite</p>
-        <a class="intern-email" href="$intern_mailto">$icon_mail<span>$email</span></a>
+        <h2 id="intern-title">Research internships</h2>
+        <p>I welcome students interested in agent safety to join me at Shanghai AI Laboratory. Our research covers AI red teaming, blue-team defenses for agents, and safe recursive self-improvement (RSI).</p>
+        <p>If one of these topics interests you, email me and tell me what you’d like to work on.</p>
+        <a class="intern-email" href="mailto:$email?subject=AI%20agent%20safety%20research%20internship">$icon_mail<span>$email</span></a>
       </div>
-      <div class="letter-art" aria-hidden="true">
-        <div class="stamp"><span class="stamp-initials">QL</span></div>
-        <div class="post-lines"><i></i><i></i><i></i></div>
-      </div>
+      <div class="letter-art" aria-hidden="true"><div class="stamp"><span class="stamp-initials">QL</span></div><div class="post-lines"><i></i><i></i><i></i></div></div>
     </section>
   </main>
-  <footer class="site-footer container">
-    <span class="footer-name">Qingyu Liu <span lang="zh-CN">刘青羽</span></span>
-    <span class="updated">$updated</span>
-    <a href="#top">$top</a>
-  </footer>
+  <footer class="site-footer container"><span class="footer-name">Qingyu Liu</span><span class="updated">Updated December 2026</span><a href="#top">Back to top</a></footer>
 </body>
 </html>

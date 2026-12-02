@@ -1,7 +1,6 @@
 (() => {
   const nav = document.querySelector(".navigation");
   const menu = document.querySelector(".menu-toggle");
-  const language = document.querySelector("[data-language-link]");
   const navigationLinks = [...nav.querySelectorAll("a")];
   const sections = navigationLinks.map(link => document.querySelector(link.hash));
   const filters = document.querySelector(".paper-filters");
@@ -37,7 +36,6 @@
     scheduleNavigationUpdate();
   });
 
-  const alternateFile = language.getAttribute("href");
   let pending = false;
   function updateNavigation() {
     pending = false;
@@ -53,7 +51,6 @@
       if (i === current) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
-    language.setAttribute("href", alternateFile + (current ? navigationLinks[current].hash : ""));
   }
   function scheduleNavigationUpdate() {
     if (pending) return;

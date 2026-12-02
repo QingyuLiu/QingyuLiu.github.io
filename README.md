@@ -1,18 +1,17 @@
-# Qingyu Liu · 刘青羽
+# Qingyu Liu
 
-[English](https://qingyuliu.github.io/) · [中文](https://qingyuliu.github.io/zh.html)
+[Academic homepage](https://qingyuliu.github.io/)
 
-The site is published by GitHub Pages from the `docs/` directory on `main`.
-Edit the biography, publications, project links, and internship notice in
-`content.py`. The page layout is in `templates/home.html`.
+GitHub Pages serves the `docs/` directory on `main`. Edit the biography and
+research interests in `templates/home.html`, projects and background in
+`content.py`, and publications in `publications.json`.
 
-Regenerate both languages with Python 3.9 or later and preview them locally.
+Build and preview locally with Python 3.9 or later.
 
 ```sh
 python3 build.py
 python3 -m http.server 8000 --directory docs
 ```
 
-Commit the updated content together with the generated HTML. GitHub Pages serves
-the pages and assets directly. The AgentDoG emblem comes from the
-[official project](https://ai45lab.github.io/AgentDoG/v2/).
+Commit the updated source and generated HTML together. The AgentDoG emblem
+comes from the [official project](https://ai45lab.github.io/AgentDoG/v2/).

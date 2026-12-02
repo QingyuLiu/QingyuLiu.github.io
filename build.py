@@ -1,11 +1,11 @@
-"""Build the two static GitHub Pages documents using only Python's standard library."""
+"""Build the static GitHub Pages homepage using only the Python standard library."""
 
+import json
 from html import escape
 from pathlib import Path
 from string import Template
-from urllib.parse import quote
 
-from content import BACKGROUND, COPY, LINKS, PAPERS, SERIES
+from content import BACKGROUND, LINKS, SERIES
 
 ROOT = Path(__file__).resolve().parent
 TEMPLATE = Template((ROOT / "templates" / "home.html").read_text(encoding="utf-8"))
@@ -30,76 +30,92 @@ def text_link(url, label, icon_name, style="resource"):
     return f'<a class="{style}" href="{escape(url)}">{icon(icon_name)}<span>{escape(label)}</span></a>'
 
 
-def series_html(lang, labels):
+def series_html():
     entries = []
-    for item in SERIES:
-        links = text_link(item["project"], labels["project_label"], "globe")
-        links += text_link(item["paper"], labels["report_label"], "paper")
-        entries.append(f'''<article class="series-item">
-          <time datetime="{item["date"]}">{escape(item[lang + "_date"])}</time>
-          <h3 lang="en"><a href="{item["project"]}">{escape(item["name"])}</a></h3>
-          <p>{escape(item[lang])}</p><div class="resource-links">{links}</div>
+    for index, item in enumerate(SERIES):
+        latest = '<span class="latest">Latest</span>' if index == 0 else ''
+        links = text_link(item["project"], "Project", "globe") + text_link(item["paper"], "Paper", "paper")
+        if item.get("models"):
+            links += text_link(item["models"], "Models", "model")
+        entries.append(f'''<article id="{item["id"]}" class="series-item">
+          <div class="series-meta"><time datetime="{item["date"]}">{escape(item["label"])}</time>{latest}</div>
+          <h3><a href="{escape(item["project"])}">{escape(item["name"])}</a></h3>
+          <p>{escape(item["description"])}</p><div class="resource-links">{links}</div>
         </article>''')
     return "\n".join(entries)
 
 
-def papers_html(lang, labels):
+def publication_authors(paper):
+    authors = paper["authors"]
+    equal = paper.get("equal_contributors", [])
+
+    def display(name):
+        text = escape(name)
+        if name == "Qingyu Liu":
+            text = f"<strong>{text}</strong>"
+        if name in equal:
+            text += "<sup>*</sup>"
+        return text
+
+    full = ", ".join(display(name) for name in authors)
+    if len(authors) <= 8:
+        return f'<p class="authors">{full}</p>'
+    indices = sorted({0, 1, 2, authors.index("Qingyu Liu"), len(authors) - 1})
+    brief = []
+    previous = -1
+    for index in indices:
+        if index > previous + 1:
+            brief.append("…")
+        brief.append(display(authors[index]))
+        previous = index
+    return (f'<p class="authors">{", ".join(brief)}</p><details class="all-authors">'
+            f'<summary>All {len(authors)} authors</summary><p>{full}</p></details>')
+
+
+def papers_html():
+    papers = json.loads((ROOT / "publications.json").read_text(encoding="utf-8"))
     entries = []
-    for paper in PAPERS:
-        authors = []
-        for author in paper["authors"]:
-            name = author.rstrip("*")
-            inline = escape(name)
-            if name == "Qingyu Liu":
-                inline = f"<strong>{inline}</strong>"
-            if name != author:
-                inline += "<sup>*</sup>"
-            authors.append(inline)
-        authors_text = ", ".join(authors) + (", et al." if lang == "en" else " 等")
-        actions = text_link(paper["paper"], labels["report_label"], "paper")
-        if "code" in paper:
-            actions += text_link(paper["code"], labels["code"], "code")
-        entries.append(f'''<li class="paper" data-area="{paper["area"]}">
-          <div class="publication-meta"><span>{escape(paper["venue"])}</span><time>{paper["year"]}</time></div>
-          <div class="paper-detail"><h3 lang="en"><a href="{escape(paper["paper"])}">{escape(paper["title"])}</a></h3>
-          <p class="authors">{authors_text}</p></div>
-          <div class="paper-actions">{actions}</div>
+    for paper in papers:
+        actions = text_link(paper["paper"], "Paper", "paper")
+        if paper.get("code"):
+            actions += text_link(paper["code"], "Code", "code")
+        status = f'<small>{escape(paper["status"])}</small>' if paper.get("status") else ''
+        entries.append(f'''<li class="paper" data-area="{escape(paper["area"])}">
+          <div class="publication-meta"><span>{escape(paper["venue"])}</span><time>{paper["year"]}</time>{status}</div>
+          <div class="paper-detail"><h3><a href="{escape(paper["paper"])}">{escape(paper["title"])}</a></h3>
+          {publication_authors(paper)}</div><div class="paper-actions">{actions}</div>
         </li>''')
     return "\n".join(entries)
 
 
-def history_html(lang, labels):
+def history_html():
     columns = []
-    for section, entries in BACKGROUND[lang].items():
+    for section, entries in BACKGROUND.items():
         items = "".join(
             f'<li><span class="history-date">{escape(date)}</span>'
             f'<h4>{escape(name)}</h4><p>{escape(description)}</p></li>'
             for date, name, description in entries
         )
-        symbol = icon("scholar" if section == "education" else "briefcase")
-        columns.append(f'<div class="history-column"><h3>{symbol}{escape(labels[section])}</h3><ul>{items}</ul></div>')
+        symbol = icon("scholar" if section == "Education" else "briefcase")
+        columns.append(f'<div class="history-column"><h3>{symbol}{escape(section)}</h3><ul>{items}</ul></div>')
     return "\n".join(columns)
 
 
-def render_home(lang, output):
-    labels = COPY[lang]
-    values = {k: escape(v) for k, v in (LINKS | labels).items()}
-    values["bio"] = values["bio"].format(agentdog='<a href="#agentdog2" lang="en">AgentDoG2</a>')
+def render_home():
+    values = {k: escape(v) for k, v in LINKS.items()}
     symbols = "".join(f'<symbol viewBox="0 0 24 24" id="i-{name}">{paths}</symbol>' for name, paths in ICONS.items())
     values["svg_symbols"] = f'<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false"><defs>{symbols}</defs></svg>'
     values.update({f"icon_{name}": icon(name) for name in ICONS})
-    values["series_list"] = series_html(lang, labels)
-    values["paper_list"] = papers_html(lang, labels)
-    values["history"] = history_html(lang, labels)
+    values["series_list"] = series_html()
+    values["paper_list"] = papers_html()
+    values["history"] = history_html()
+    areas = {"all": "All", "agents": "AI agents", "forensics": "Image forensics", "federated": "Federated learning"}
     values["filters"] = "".join(
-        f'<button type="button" data-filter="{area}" aria-pressed="{str(area == "all").lower()}">{escape(labels[area])}</button>'
-        for area in ("all", "agents", "forensics", "federated")
+        f'<button type="button" data-filter="{area}" aria-pressed="{str(area == "all").lower()}">{label}</button>'
+        for area, label in areas.items()
     )
-    subject = "AI agent safety research internship" if lang == "en" else "智能体安全研究实习"
-    values["intern_mailto"] = f'mailto:{LINKS["email"]}?subject={quote(subject)}'
-    (ROOT / "docs" / output).write_text(TEMPLATE.substitute(values), encoding="utf-8")
+    (ROOT / "docs" / "index.html").write_text(TEMPLATE.substitute(values), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    render_home("en", "index.html")
-    render_home("zh", "zh.html")
+    render_home()
