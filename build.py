@@ -34,12 +34,12 @@ def series_html():
     entries = []
     for index, item in enumerate(SERIES):
         latest = '<span class="latest">Latest</span>' if index == 0 else ''
-        links = text_link(item["project"], "Project", "globe") + text_link(item["paper"], "Paper", "paper")
+        links = text_link(item["project"], "Project", "globe") + text_link(item["paper"], "Report", "paper")
         if item.get("models"):
             links += text_link(item["models"], "Models", "model")
         entries.append(f'''<article id="{item["id"]}" class="series-item">
           <div class="series-meta"><time datetime="{item["date"]}">{escape(item["label"])}</time>{latest}</div>
-          <h3><a href="{escape(item["project"])}">{escape(item["name"])}</a></h3>
+          <h3><a href="{escape(item["project"])}" title="{escape(item["title"])}">{escape(item["name"])}</a></h3>
           <p>{escape(item["description"])}</p><div class="resource-links">{links}</div>
         </article>''')
     return "\n".join(entries)
