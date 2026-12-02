@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafbf8">
+  <title>Qingyu Liu | AI Agent Safety</title>
+  <meta name="description" content="Qingyu Liu is a researcher at Shanghai AI Laboratory working on AI agent safety, diagnostic guardrails, and safe recursive self-improvement.">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Qingyu Liu | AI Agent Safety">
+  <meta property="og:description" content="Qingyu Liu is a researcher at Shanghai AI Laboratory working on AI agent safety, diagnostic guardrails, and safe recursive self-improvement.">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="zh-CN" href="zh.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" as="font" href="assets/fonts/instrument-serif.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false"><defs><symbol viewBox="0 0 24 24" id="i-globe"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9s1.2-6.5 3.6-9Z"/></symbol><symbol viewBox="0 0 24 24" id="i-menu"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol viewBox="0 0 24 24" id="i-scholar"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2.2v5c3.5 3.1 8.5 3.1 12 0v-5M22 9v6"/></symbol><symbol viewBox="0 0 24 24" id="i-github"><path fill="currentColor" stroke="none" d="M12 .9a11.1 11.1 0 0 0-3.51 21.64c.55.1.76-.24.76-.54v-2.06c-3.1.67-3.75-1.32-3.75-1.32-.5-1.27-1.23-1.61-1.23-1.61-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15 1 .17 1.74 2.05 3.25.85.1-.72.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.51 0-1.22.44-2.21 1.14-2.99-.11-.29-.49-1.42.11-2.95 0 0 .93-.3 3.05 1.13a10.6 10.6 0 0 1 5.55 0c2.12-1.43 3.05-1.13 3.05-1.13.6 1.53.22 2.66.11 2.95.71.78 1.14 1.77 1.14 2.99 0 4.28-2.61 5.22-5.11 5.5.4.34.76 1.02.76 2.06V22c0 .31.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></symbol><symbol viewBox="0 0 24 24" id="i-mail"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol><symbol viewBox="0 0 24 24" id="i-paper"><path d="M6 3h8l4 4v14H6zM13 3v5h5M9 12h6M9 15.5h6"/></symbol><symbol viewBox="0 0 24 24" id="i-model"><path d="m12 2 8.5 5v10L12 22l-8.5-5V7L12 2Zm-8 5 8 5 8-5M12 12v9"/></symbol><symbol viewBox="0 0 24 24" id="i-code"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></symbol><symbol viewBox="0 0 24 24" id="i-briefcase"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12c5 3 13 3 18 0M10 14h4"/></symbol></defs></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="identity" href="#top" aria-label="Qingyu Liu · 刘青羽">
+        <span class="monogram" aria-hidden="true">Q<span>L</span></span>
+        <span>Qingyu Liu</span>
+      </a>
+      <nav class="navigation" id="navigation" aria-label="Main navigation">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#background">Background</a>
+        <a href="#internships">Internships</a>
+      </nav>
+      <div class="header-tools">
+        <a class="language" href="zh.html" hreflang="zh-CN" lang="zh-CN" data-language-link><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg><span>中文</span></a>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg><span>Menu</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <section id="about" aria-labelledby="profile-name" class="hero">
+      <div class="intro">
+        <p class="eyebrow"><span class="short-rule" aria-hidden="true"></span>Researcher <span class="middle-dot" aria-hidden="true">·</span> <a href="https://www.shlab.org.cn/">Shanghai AI Laboratory</a></p>
+        <h1 id="profile-name">Qingyu Liu <span lang="zh-CN" class="second-name">刘青羽</span></h1>
+        <p class="bio">I study the safety of AI agents that use tools. In <a href="#agentdog2" lang="en">AgentDoG2</a>, we ask how to catch an unsafe action before an agent takes it. I also study when agents hide failures and what their tool calls reveal about users.</p>
+        <p class="bio-history">I completed my Ph.D. in Cyberspace Security at Zhejiang University in June 2026 and joined Shanghai AI Laboratory in July.</p>
+        <div class="profile-links">
+          <a class="profile-link primary" href="https://scholar.google.com/citations?user=5ZRRD5EAAAAJ"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-scholar"></use></svg><span>Google Scholar</span></a>
+          <a class="profile-link" href="https://github.com/QingyuLiu"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg><span>GitHub</span></a>
+          <a class="profile-link" href="mailto:liuqingyu@pjlab.org.cn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg><span>Email</span></a>
+        </div>
+        <a class="availability" href="#internships"><span class="open-dot" aria-hidden="true"></span><span>Open to research interns</span><span class="sr-only">. See research topics</span></a>
+      </div>
+      <div class="portrait-wrap">
+        <div class="portrait-back" aria-hidden="true"></div>
+        <figure class="portrait"><img src="assets/qingyu-liu.webp" width="850" height="1275" alt="Portrait of Qingyu Liu" fetchpriority="high"></figure>
+      </div>
+    </section>
+
+    <section id="research" class="section research" aria-labelledby="research-title">
+      <div class="section-heading">
+        <h2 id="research-title">The AgentDoG series</h2>
+        <a class="section-link" href="https://github.com/AI45Lab/AgentDoG"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg><span>Series repository</span></a>
+      </div>
+      <article class="featured" id="agentdog2">
+        <div class="research-art">
+          <div class="orbit orbit-a" aria-hidden="true"></div>
+          <div class="orbit orbit-b" aria-hidden="true"></div>
+          <div class="orbit orbit-c" aria-hidden="true"></div>
+          <span class="register r1" aria-hidden="true"></span><span class="register r2" aria-hidden="true"></span>
+          <span class="register r3" aria-hidden="true"></span><span class="register r4" aria-hidden="true"></span>
+          <div class="project-seal"><img src="assets/agentdog.webp" width="236" height="256" alt="AgentDoG’s corgi in a lab coat, on the project shield"></div>
+        </div>
+        <div class="feature-copy">
+          <p class="feature-meta"><span class="latest">Latest work</span><span class="meta-divider" aria-hidden="true"></span><time datetime="2026-11-30">Nov 30, 2026</time></p>
+          <h3><a href="https://ai45lab.github.io/AgentDoG/v2/" lang="en">AgentDoG2</a></h3>
+          <p class="feature-subtitle">An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks</p>
+          <p class="feature-description">I co-led AgentDoG2 with Tianyi Zhou. We built guardrails that review an agent’s full trajectory or check its next action before it runs. ATBench-Pro tests whether those guardrails can identify risks that emerge over many steps.</p>
+          <div class="resource-links">
+            <a class="resource project-link" href="https://ai45lab.github.io/AgentDoG/v2/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg><span>Project page</span></a>
+            <a class="resource" href="https://arxiv.org/abs/2611.41434"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paper"></use></svg><span>Paper</span></a>
+            <a class="resource" href="https://huggingface.co/collections/AI45Research/agentdog2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-model"></use></svg><span>Models</span></a>
+          </div>
+        </div>
+      </article>
+      <div class="series-archive"><article class="series-item">
+          <time datetime="2026-05-28">May 2026</time>
+          <h3 lang="en"><a href="https://ai45lab.github.io/AgentDoG/v1_5/">AgentDoG 1.5</a></h3>
+          <p>A lightweight guardrail that monitors agents during execution and gives feedback for safety training.</p><div class="resource-links"><a class="resource" href="https://ai45lab.github.io/AgentDoG/v1_5/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg><span>Project page</span></a><a class="resource" href="https://arxiv.org/abs/2605.29801"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paper"></use></svg><span>Paper</span></a></div>
+        </article>
+<article class="series-item">
+          <time datetime="2026-01-26">Jan 2026</time>
+          <h3 lang="en"><a href="https://ai45lab.github.io/AgentDoG/v1/">AgentDoG</a></h3>
+          <p>The original diagnostic guardrail traces an unsafe action to its source, identifies what went wrong, and describes the potential harm.</p><div class="resource-links"><a class="resource" href="https://ai45lab.github.io/AgentDoG/v1/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg><span>Project page</span></a><a class="resource" href="https://arxiv.org/abs/2601.18491"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paper"></use></svg><span>Paper</span></a></div>
+        </article></div>
+    </section>
+
+    <section id="publications" class="section" aria-labelledby="papers-title">
+      <div class="section-heading">
+        <h2 id="papers-title">Selected publications</h2>
+        <a class="section-link" href="https://scholar.google.com/citations?user=5ZRRD5EAAAAJ"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-scholar"></use></svg><span>Full list on Scholar</span></a>
+      </div>
+      <div class="paper-filters" role="group" aria-label="Filter publications by research area"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="agents" aria-pressed="false">Agent safety</button><button type="button" data-filter="forensics" aria-pressed="false">Image forensics</button><button type="button" data-filter="federated" aria-pressed="false">Federated learning</button></div>
+      <ol class="paper-list"><li class="paper" data-area="agents">
+          <div class="publication-meta"><span>arXiv</span><time>2026</time></div>
+          <div class="paper-detail"><h3 lang="en"><a href="https://arxiv.org/abs/2610.41885">How Much Can Tool Calls Reveal About You? Privacy Leakage from Tool-Call Traces</a></h3>
+          <p class="authors">Donghang Duan<sup>*</sup>, <strong>Qingyu Liu</strong><sup>*</sup>, Yifei Liu, et al.</p></div>
+          <div class="paper-actions"><a class="resource" href="https://arxiv.org/abs/2610.41885"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paper"></use></svg><span>Paper</span></a><a class="resource" href="https://github.com/AI45Lab/PrivacyTrace"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg><span>Code</span></a></div>
+        </li>
+<li class="paper" data-area="agents">
+          <div class="publication-meta"><span>arXiv</span><time>2026</time></div>
+          <div class="paper-detail"><h3 lang="en"><a href="https://arxiv.org/abs/2610.06576">Before Agent Tells The Lie: Has Deception Already Been Represented?</a></h3>
+          <p class="authors">Xinling Li<sup>*</sup>, Dadi Guo<sup>*</sup>, <strong>Qingyu Liu</strong><sup>*</sup>, et al.</p></div>
+          <div class="paper-actions"><a class="resource" href="https://arxiv.org/abs/2610.06576"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paper"></use></svg><span>Paper</span></a></div>
+        </li>
+<li class="paper" data-area="agents">
+          <div class="publication-meta"><span>ICML</span><time>2026</time></div>
+          <div class="paper-detail"><h3 lang="en"><a href="https://proceedings.mlr.press/v306/guo26k.html">Are Your Agents Upward Deceivers?</a></h3>
+          <p class="authors">Dadi Guo<sup>*</sup>, <strong>Qingyu Liu</strong><sup>*</sup>, Dongrui Liu, et al.</p></div>
+          <div class="paper-actions"><a class="resource" href="https://proceedings.mlr.press/v306/guo26k.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paper"></use></svg><span>Paper</span></a><a class="resource" href="https://github.com/QingyuLiu/Agentic-Upward-Deception"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg><span>Code</span></a></div>
+        </li>
+<li class="paper" data-area="forensics">
+          <div class="publication-meta"><span>IEEE TDSC</span><time>2026</time></div>
+          <div class="paper-detail"><h3 lang="en"><a href="https://doi.org/10.1109/TDSC.2026.3692527">R²BD: A Reconstruction-Based Method for Generalizable and Efficient Detection of Fake Images</a></h3>
+          <p class="authors"><strong>Qingyu Liu</strong>, Zhongjie Ba, Jianmin Guo, et al.</p></div>
+          <div class="paper-actions"><a class="resource" href="https://doi.org/10.1109/TDSC.2026.3692527"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paper"></use></svg><span>Paper</span></a><a class="resource" href="https://github.com/QingyuLiu/RRBD"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg><span>Code</span></a></div>
+        </li>
+<li class="paper" data-area="forensics">
+          <div class="publication-meta"><span>ICLR</span><time>2026</time></div>
+          <div class="paper-detail"><h3 lang="en"><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/51e2aaa731e8a5edfbda95fd8bd8948b-Abstract-Conference.html">Attack-Resistant Watermarking for AIGC Image Forensics via Diffusion-based Semantic Deflection</a></h3>
+          <p class="authors"><strong>Qingyu Liu</strong>, Yitao Zhang, Zhongjie Ba, et al.</p></div>
+          <div class="paper-actions"><a class="resource" href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/51e2aaa731e8a5edfbda95fd8bd8948b-Abstract-Conference.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paper"></use></svg><span>Paper</span></a><a class="resource" href="https://github.com/QingyuLiu/PAI"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg><span>Code</span></a></div>
+        </li>
+<li class="paper" data-area="federated">
+          <div class="publication-meta"><span>IEEE TIFS</span><time>2024</time></div>
+          <div class="paper-detail"><h3 lang="en"><a href="https://doi.org/10.1109/TIFS.2024.3410014">FLTracer: Accurate Poisoning Attack Provenance in Federated Learning</a></h3>
+          <p class="authors">Xinyu Zhang<sup>*</sup>, <strong>Qingyu Liu</strong><sup>*</sup>, Zhongjie Ba, et al.</p></div>
+          <div class="paper-actions"><a class="resource" href="https://doi.org/10.1109/TIFS.2024.3410014"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paper"></use></svg><span>Paper</span></a><a class="resource" href="https://github.com/Eyr3/FLTracer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg><span>Code</span></a></div>
+        </li>
+<li class="paper" data-area="forensics">
+          <div class="publication-meta"><span>AAAI</span><time>2024</time></div>
+          <div class="paper-detail"><h3 lang="en"><a href="https://doi.org/10.1609/aaai.v38i2.27829">Exposing the Deception: Uncovering More Forgery Clues for Deepfake Detection</a></h3>
+          <p class="authors">Zhongjie Ba, <strong>Qingyu Liu</strong>, Zhenguang Liu, et al.</p></div>
+          <div class="paper-actions"><a class="resource" href="https://doi.org/10.1609/aaai.v38i2.27829"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paper"></use></svg><span>Paper</span></a></div>
+        </li></ol>
+      <p class="contribution-note">* Equal contribution.</p>
+    </section>
+
+    <section id="background" class="section" aria-labelledby="background-title">
+      <div class="section-heading"><h2 id="background-title">Background</h2></div>
+      <div class="history-grid"><div class="history-column"><h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"></use></svg>Research experience</h3><ul><li><span class="history-date">Jul 2026 – present</span><h4>Shanghai AI Laboratory</h4><p>Researcher in AI agent safety. I began working with the AgentDoG team as a research intern in October 2025.</p></li><li><span class="history-date">Jul 2024 – Jan 2025</span><h4>Huawei 2012 Laboratories</h4><p>Research internship on synthetic image detection and multimodal models for deepfake forensics.</p></li></ul></div>
+<div class="history-column"><h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-scholar"></use></svg>Education</h3><ul><li><span class="history-date">Sep 2020 – Jun 2026</span><h4>Zhejiang University</h4><p>Ph.D. in Cyberspace Security. Advised by Kui Ren and Zhongjie Ba.</p></li><li><span class="history-date">Sep 2016 – Jun 2020</span><h4>Beijing Jiaotong University</h4><p>B.Eng. in Software Engineering, with a second degree in Accounting.</p></li></ul></div></div>
+    </section>
+
+    <section id="internships" class="internships" aria-labelledby="intern-title">
+      <div class="intern-body">
+        <h2 id="intern-title">Research internships</h2>
+        <p>I welcome students interested in agent safety to join me at Shanghai AI Laboratory. I’m particularly interested in AI red teaming, blue-team defenses for agents, and safe recursive self-improvement (RSI).</p>
+        <p>If one of these questions interests you, email me and tell me what you’d like to work on.</p>
+        <a class="intern-email" href="mailto:liuqingyu@pjlab.org.cn?subject=AI%20agent%20safety%20research%20internship"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg><span>liuqingyu@pjlab.org.cn</span></a>
+      </div>
+      <div class="letter-art" aria-hidden="true">
+        <div class="stamp"><span class="stamp-initials">QL</span></div>
+        <div class="post-lines"><i></i><i></i><i></i></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer container">
+    <span class="footer-name">Qingyu Liu <span lang="zh-CN">刘青羽</span></span>
+    <span class="updated">Updated December 2026</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
